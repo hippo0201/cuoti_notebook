@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js build outputs
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Local SQLite database & uploaded mistake images
+data/
+
+# Local environment secrets
+.env
+.env.local
+.env.*.local
+
+# OS & logs
+.DS_Store
+*.log
