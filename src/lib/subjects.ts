@@ -97,7 +97,7 @@ export function listSubjectsForUser(userId: string): SubjectDTO[] {
   }));
 }
 
-export function getSubjectForUser(
+function getSubjectForUser(
   userId: string,
   subjectId: string
 ): SubjectDTO | null {

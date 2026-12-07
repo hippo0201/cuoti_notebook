@@ -262,15 +262,16 @@ export default function ExamPaperBuilder({
               {items.map((item, idx) => (
                 <section
                   key={item.id}
-                  className="cuoti-print-card rounded-lg border border-slate-200 p-3.5 print:border-slate-300"
+                  className="cuoti-print-card"
                 >
-                  <div className="mb-2.5 flex items-center justify-between gap-2">
+                  <div
+                    className={`mb-2 flex items-center justify-between gap-2 ${
+                      showSubjectTag ? "" : "print:hidden"
+                    }`}
+                  >
                     <div className="flex items-center gap-2">
-                      <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-md bg-slate-900 px-1.5 text-xs font-bold text-white print:border print:border-slate-900 print:bg-transparent print:text-slate-900">
-                        {idx + 1}
-                      </span>
                       {showSubjectTag && (
-                        <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700 print:border print:border-slate-300 print:bg-transparent">
+                        <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700 print:bg-transparent print:px-0 print:text-slate-600">
                           {item.subjectName}
                         </span>
                       )}
@@ -307,7 +308,7 @@ export default function ExamPaperBuilder({
                   </div>
 
                   {item.imageUrl ? (
-                    <div className="overflow-hidden rounded-md bg-white">
+                    <div className="overflow-hidden bg-white">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={item.imageUrl}

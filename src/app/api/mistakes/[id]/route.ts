@@ -3,32 +3,8 @@ import { requireApiUser } from "@/lib/auth";
 import {
   MistakeError,
   deleteMistakeForUser,
-  getMistakeDetailForUser,
   updateMistakeForUser,
 } from "@/lib/mistakes";
-
-export async function GET(
-  request: NextRequest,
-  context: { params: Promise<{ id: string }> }
-) {
-  const user = await requireApiUser();
-  if (!user) {
-    return NextResponse.json({ error: "未登录或登录已过期" }, { status: 401 });
-  }
-
-  const { id } = await context.params;
-  const { searchParams } = request.nextUrl;
-  const detail = getMistakeDetailForUser(user.id, id, {
-    subjectId: searchParams.get("subjectId") ?? undefined,
-    q: searchParams.get("q") ?? undefined,
-    sort: searchParams.get("sort") === "oldest" ? "oldest" : "newest",
-  });
-
-  if (!detail) {
-    return NextResponse.json({ error: "错题不存在或无权查看" }, { status: 404 });
-  }
-  return NextResponse.json(detail, { status: 200 });
-}
 
 export async function PATCH(
   request: NextRequest,

@@ -3,7 +3,7 @@ import path from "node:path";
 
 const SAFE_SEGMENT_RE = /^[a-zA-Z0-9_-]+$/;
 
-export function getUploadRootDir(): string {
+function getUploadRootDir(): string {
   const configured = process.env.CUOTI_UPLOAD_DIR?.trim();
   if (configured) {
     return path.resolve(configured);
@@ -17,7 +17,7 @@ function assertSafeSegment(value: string, label: string): void {
   }
 }
 
-export function getUserUploadDir(userId: string): string {
+function getUserUploadDir(userId: string): string {
   assertSafeSegment(userId, "userId");
   const root = getUploadRootDir();
   const resolved = path.resolve(root, userId);

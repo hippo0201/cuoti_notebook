@@ -4,6 +4,7 @@ import {
   clampNormalizedBox,
   normalizedBoxToPixelRect,
   validateImageFileMeta,
+  whitenPaperBackground,
 } from "@/lib/crop-utils";
 
 describe("src/lib/crop-utils.ts", () => {
@@ -46,5 +47,43 @@ describe("src/lib/crop-utils.ts", () => {
     expect(rect.sy + rect.sh).toBeLessThanOrEqual(800);
     expect(rect.sw).toBeGreaterThanOrEqual(1);
     expect(rect.sh).toBeGreaterThanOrEqual(1);
+  });
+
+  it("whitens off-white/shadowed paper background to pure white while keeping dark ink readable", () => {
+    const width = 40;
+    const height = 40;
+    const rgba = new Uint8ClampedArray(width * height * 4);
+
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        const idx = (y * width + x) * 4;
+        const isText = x >= 12 && x <= 26 && y >= 14 && y <= 24;
+        if (isText) {
+          rgba[idx] = 30;
+          rgba[idx + 1] = 30;
+          rgba[idx + 2] = 30;
+        } else {
+          // Warm/shadowed off-white paper gradient
+          rgba[idx] = 205 + Math.round((x / width) * 15);
+          rgba[idx + 1] = 200 + Math.round((x / width) * 12);
+          rgba[idx + 2] = 190 + Math.round((x / width) * 10);
+        }
+        rgba[idx + 3] = 255;
+      }
+    }
+
+    whitenPaperBackground(rgba, width, height);
+
+    // Corner paper background should become pure #FFFFFF
+    const cornerIdx = (2 * width + 2) * 4;
+    expect([rgba[cornerIdx], rgba[cornerIdx + 1], rgba[cornerIdx + 2]]).toEqual([
+      255, 255, 255,
+    ]);
+
+    // Printed text block should stay dark
+    const textIdx = (19 * width + 19) * 4;
+    expect(rgba[textIdx]).toBeLessThan(80);
+    expect(rgba[textIdx + 1]).toBeLessThan(80);
+    expect(rgba[textIdx + 2]).toBeLessThan(80);
   });
 });

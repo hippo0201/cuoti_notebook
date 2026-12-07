@@ -5,7 +5,7 @@ import { DatabaseSync } from "node:sqlite";
 let cachedDb: DatabaseSync | null = null;
 let cachedDbPath: string | null = null;
 
-export function getDbPath(): string {
+function getDbPath(): string {
   const configured = process.env.CUOTI_DB_PATH?.trim();
   if (configured) {
     return path.resolve(configured);

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Camera,
   CheckCircle2,
@@ -70,6 +70,16 @@ interface CropWorkbenchProps {
   subjects: SubjectDTO[];
 }
 
+function generateBoxId(): string {
+  if (
+    typeof crypto !== "undefined" &&
+    typeof crypto.randomUUID === "function"
+  ) {
+    return crypto.randomUUID();
+  }
+  return `box-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
 export function CropWorkbench({ subjects }: CropWorkbenchProps) {
   const defaultSubject =
     subjects.find((s) => s.isDefault) ?? subjects[0] ?? null;
@@ -79,6 +89,14 @@ export function CropWorkbench({ subjects }: CropWorkbenchProps) {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const rawCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const cleanedCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const segmentationSeqRef = useRef(0);
+  const segmentationAbortRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    return () => {
+      segmentationAbortRef.current?.abort();
+    };
+  }, []);
 
   const [previewUrl, setPreviewUrl] = useState<string>("");
   const [boxes, setBoxes] = useState<WorkbenchBox[]>([]);
@@ -145,82 +163,120 @@ export function CropWorkbench({ subjects }: CropWorkbenchProps) {
     };
   }
 
-  async function runAutoSegmentation(dataUrl: string) {
+  async function runAutoSegmentation(sourceCanvas?: HTMLCanvasElement | null) {
+    const targetCanvas = sourceCanvas ?? getActiveCanvas();
+    if (!targetCanvas) return;
+
+    const seq = ++segmentationSeqRef.current;
+    segmentationAbortRef.current?.abort();
+    const controller = new AbortController();
+    segmentationAbortRef.current = controller;
+
     setOcrLoading(true);
     setStatusNotice(null);
-    try {
-      let cloudBoxes: Array<{
-        id: string;
-        x: number;
-        y: number;
-        width: number;
-        height: number;
-        text?: string;
-      }> = [];
+    let fallbackHint = "";
 
+    try {
       try {
+        const previewForApi = canvasToPreviewDataUrl(targetCanvas, 1800, 0.88);
         const res = await fetch("/api/ocr/segment", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ imageDataUrl: dataUrl }),
+          body: JSON.stringify({
+            imageDataUrl: previewForApi,
+            subjectName: selectedSubjectName,
+            imageType: "photo",
+          }),
+          signal: controller.signal,
         });
+        if (seq !== segmentationSeqRef.current) return;
+
         if (res.ok) {
           const data = (await res.json().catch(() => null)) as {
-            mode?: "ocr" | "fallback-manual";
-            boxes?: typeof cloudBoxes;
+            mode?: "aliyun" | "fallback-local";
+            boxes?: Array<{
+              id: string;
+              x: number;
+              y: number;
+              width: number;
+              height: number;
+              text?: string;
+            }>;
+            message?: string;
           } | null;
-          if (data?.mode === "ocr" && Array.isArray(data.boxes)) {
-            cloudBoxes = data.boxes;
+          if (seq !== segmentationSeqRef.current) return;
+
+          if (
+            data?.mode === "aliyun" &&
+            Array.isArray(data.boxes) &&
+            data.boxes.length > 0
+          ) {
+            const mapped = data.boxes.map((item) =>
+              buildBoxWithThumb(
+                item,
+                item.id || generateBoxId(),
+                item.text ?? "",
+                true
+              )
+            );
+            setBoxes(mapped);
+            setActiveBoxId(mapped[0]?.id ?? null);
+            setDrawMode(false);
+            setStatusNotice({
+              tone: "info",
+              text: `已通过阿里云试卷切题识别出 ${mapped.length} 道题目 · 点击题框可选/取消错题，拖动边角可微调`,
+            });
+            return;
+          }
+          if (data?.message) {
+            fallbackHint = data.message;
           }
         }
       } catch {
+        if (controller.signal.aborted || seq !== segmentationSeqRef.current) {
+          return;
+        }
         // Fallback seamlessly to local CV segmentation
       }
 
-      if (cloudBoxes.length > 0) {
-        const mapped = cloudBoxes.map((item) =>
-          buildBoxWithThumb(
-            item,
-            item.id || crypto.randomUUID(),
-            item.text ?? "",
-            true
-          )
-        );
-        setBoxes(mapped);
-        setActiveBoxId(mapped[0]?.id ?? null);
-        setDrawMode(false);
-        setStatusNotice({
-          tone: "info",
-          text: `已智能切出 ${mapped.length} 道题目 · 点击题框可选/取消错题，拖动边角可微调`,
-        });
-        return;
-      }
+      if (seq !== segmentationSeqRef.current) return;
 
-      const localBoxes = rawCanvasRef.current
-        ? detectQuestionBoxesLocally(rawCanvasRef.current)
-        : [];
-
+      const localBoxes = detectQuestionBoxesLocally(targetCanvas);
       if (localBoxes.length > 0) {
         const mapped = localBoxes.map((item) =>
-          buildBoxWithThumb(item, crypto.randomUUID(), "", true)
+          buildBoxWithThumb(item, generateBoxId(), "", true)
         );
         setBoxes(mapped);
         setActiveBoxId(mapped[0]?.id ?? null);
         setDrawMode(false);
         setStatusNotice({
-          tone: "info",
-          text: `已智能切出 ${mapped.length} 道题目 · 点击题框可选/取消错题，拖动边角可微调`,
+          tone: fallbackHint ? "muted" : "info",
+          text: fallbackHint
+            ? `${fallbackHint}（本地切出 ${mapped.length} 道题目 · 点击可选/取消，拖动边角可微调）`
+            : `已智能切出 ${mapped.length} 道题目 · 点击题框可选/取消错题，拖动边角可微调`,
         });
       } else {
         setBoxes([]);
         setDrawMode(true);
         setStatusNotice({
           tone: "muted",
-          text: "未自动检测到明显题目分区，已进入「加错题」画框模式，直接在图片上拖拽即可框选错题。",
+          text: fallbackHint
+            ? `${fallbackHint}，当前未检测到明显分区，已进入「加错题」画框模式，直接在图片上拖拽即可框选。`
+            : "未自动检测到明显题目分区，已进入「加错题」画框模式，直接在图片上拖拽即可框选错题。",
         });
       }
+    } catch {
+      if (seq !== segmentationSeqRef.current) return;
+      setBoxes([]);
+      setDrawMode(true);
+      setStatusNotice({
+        tone: "muted",
+        text: "自动切题未完成，已切换为「加错题」画框模式，直接在图片上拖拽即可框选错题。",
+      });
     } finally {
-      setOcrLoading(false);
+      if (seq === segmentationSeqRef.current) {
+        setOcrLoading(false);
+      }
     }
   }
 
@@ -291,6 +347,9 @@ export function CropWorkbench({ subjects }: CropWorkbenchProps) {
       return;
     }
 
+    segmentationSeqRef.current++;
+    segmentationAbortRef.current?.abort();
+
     try {
       const canvas = await loadNormalizedImageToCanvas(file);
       rawCanvasRef.current = canvas;
@@ -302,10 +361,16 @@ export function CropWorkbench({ subjects }: CropWorkbenchProps) {
       setPreviewUrl(dataUrl);
       setBoxes([]);
       setActiveBoxId(null);
-      await runAutoSegmentation(dataUrl);
-    } catch {
-      setError("图片读取失败，请确认图片格式完整后重试");
+    } catch (err) {
+      setError(
+        err instanceof Error && err.message
+          ? err.message
+          : "图片读取失败，请确认图片格式完整后重试"
+      );
+      return;
     }
+
+    await runAutoSegmentation(rawCanvasRef.current);
   }
 
   function handleDrop(e: React.DragEvent) {
@@ -463,7 +528,7 @@ export function CropWorkbench({ subjects }: CropWorkbenchProps) {
       if (width >= 0.03 && height >= 0.03) {
         const nextBox = buildBoxWithThumb(
           { x, y, width, height },
-          crypto.randomUUID(),
+          generateBoxId(),
           "",
           true
         );
@@ -508,7 +573,7 @@ export function CropWorkbench({ subjects }: CropWorkbenchProps) {
         width: 0.72,
         height: 0.2,
       },
-      crypto.randomUUID(),
+      generateBoxId(),
       "",
       true
     );
@@ -754,10 +819,9 @@ export function CropWorkbench({ subjects }: CropWorkbenchProps) {
                     type="button"
                     disabled={ocrLoading}
                     onClick={() => {
-                      if (rawCanvasRef.current) {
-                        void runAutoSegmentation(
-                          canvasToPreviewDataUrl(rawCanvasRef.current, 1600, 0.88)
-                        );
+                      const active = getActiveCanvas();
+                      if (active) {
+                        void runAutoSegmentation(active);
                       }
                     }}
                     className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-50"

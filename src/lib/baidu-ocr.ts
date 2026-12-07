@@ -38,11 +38,11 @@ function hmacSha256Hex(key: string, data: string): string {
   return crypto.createHmac("sha256", key).update(data).digest("hex");
 }
 
-export function isBceIamAk(apiKey: string): boolean {
+function isBceIamAk(apiKey: string): boolean {
   return apiKey.startsWith("ALTAK");
 }
 
-export function buildBceAuthHeader(
+function buildBceAuthHeader(
   method: string,
   endpointPath: string,
   host: string,
@@ -104,7 +104,7 @@ function resolveBaiduCredentials(options: BaiduTokenOptions = {}): {
   return { apiKey, secretKey };
 }
 
-export async function getBaiduAccessToken(
+async function getBaiduAccessToken(
   options: BaiduTokenOptions = {}
 ): Promise<string> {
   const { apiKey, secretKey } = resolveBaiduCredentials(options);
