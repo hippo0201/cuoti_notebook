@@ -58,14 +58,26 @@ bash scripts/install-mac.sh
    cp .env.example .env.local
    ```
 3. **启动服务**
-   ```bash
-   # 开发模式（访问 http://localhost:3000）
-   npm run dev
+   - **一键启动脚本**（若尚未构建会自动先执行 `npm run build`）：
+     ```bash
+     # 生产模式启动（默认 http://localhost:3000）
+     bash scripts/start-mac.sh
 
-   # 或生产模式
-   npm run build
-   npm run start
-   ```
+     # 开发模式启动
+     bash scripts/start-mac.sh --dev
+
+     # 局域网访问（绑定 0.0.0.0 并打印本机局域网地址）或指定端口
+     bash scripts/start-mac.sh --lan -p 3000
+     ```
+   - **手动命令启动**：
+     ```bash
+     # 开发模式（访问 http://localhost:3000）
+     npm run dev
+
+     # 或生产模式
+     npm run build
+     npm run start
+     ```
 4. **macOS 局域网手机访问**
    - 启动监听所有网卡：
      ```bash
@@ -83,16 +95,14 @@ bash scripts/install-mac.sh
 
 ### 3.1 一键安装脚本（推荐）
 
-项目在 `scripts/` 下提供了两种 Windows 一键运行方式：
-
 - **方式 A（最简单，双击运行）**：在文件资源管理器中进入 `scripts` 文件夹，直接双击 **`install-win.bat`**。
-- **方式 B（PowerShell 命令行）**：在项目根目录打开 PowerShell 运行：
-  ```powershell
-  powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-win.ps1
+- **方式 B（命令行运行）**：在项目根目录打开命令提示符（CMD）或终端运行：
+  ```bat
+  scripts\install-win.bat
   ```
-  如果仅做开发环境准备、跳过生产构建，可加 `-SkipBuild` 参数：
-  ```powershell
-  powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-win.ps1 -SkipBuild
+  如果仅做开发环境准备、跳过生产构建，可加 `--skip-build` 参数：
+  ```bat
+  scripts\install-win.bat --skip-build
   ```
 
 脚本会自动完成：`node >= 22.5.0` 检查 → `npm install` → 自动复制 `.env.example` 为 `.env.local` → 创建 `data\uploads` 目录 → 执行 `npm run build`。
@@ -121,14 +131,26 @@ bash scripts/install-mac.sh
      copy .env.example .env.local
      ```
 3. **启动服务**
-   ```powershell
-   # 开发模式（访问 http://localhost:3000）
-   npm run dev
+   - **一键启动脚本**（双击 `scripts\start-win.bat`，或在终端运行；若尚未构建会自动先执行 `npm run build`）：
+     ```bat
+     REM 生产模式启动（默认 http://localhost:3000）
+     scripts\start-win.bat
 
-   # 或生产模式
-   npm run build
-   npm run start
-   ```
+     REM 开发模式启动
+     scripts\start-win.bat --dev
+
+     REM 局域网访问（绑定 0.0.0.0）或指定端口
+     scripts\start-win.bat --lan -p 3000
+     ```
+   - **手动命令启动**：
+     ```powershell
+     # 开发模式（访问 http://localhost:3000）
+     npm run dev
+
+     # 或生产模式
+     npm run build
+     npm run start
+     ```
 4. **Windows 局域网手机访问**
    - 启动监听所有网卡：
      ```powershell
@@ -193,9 +215,8 @@ data/
 **Q1：启动时报错提示找不到 `node:sqlite` 模块怎么办？**  
 A：请检查 Node.js 版本。`node:sqlite` 要求 **Node.js `>= 22.5.0`**，升级 Node.js 后重新运行安装脚本或 `npm install` 即可。
 
-**Q2：Windows 下直接运行 `.\scripts\install-win.ps1` 提示“在此系统上禁止运行脚本”怎么办？**  
-A：请改用双击 `scripts\install-win.bat`，或在 PowerShell 中加上 `-ExecutionPolicy Bypass` 参数执行：
-`powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-win.ps1`
+**Q2：Windows 下双击 `install-win.bat` 或 `start-win.bat` 弹出 Windows 安全中心提示怎么办？**  
+A：如果提示“Windows 已保护你的电脑”，点击「更多信息」→「仍要运行」即可；或直接在命令提示符（CMD）中运行 `scripts\install-win.bat`。
 
 **Q3：macOS 下提示 `Permission denied: ./scripts/install-mac.sh` 怎么办？**  
 A：使用 `bash scripts/install-mac.sh` 运行，或先执行 `chmod +x scripts/install-mac.sh` 赋予执行权限。

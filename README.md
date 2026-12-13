@@ -41,8 +41,7 @@
 ### 2. 一键安装（推荐）
 
 - **macOS**：`bash scripts/install-mac.sh`
-- **Windows**：双击 `scripts\install-win.bat`，或在 PowerShell 运行：
-  `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-win.ps1`
+- **Windows**：双击 `scripts\install-win.bat`（或在命令行运行 `scripts\install-win.bat`）
 
 ### 3. 手动安装与配置
 
@@ -65,7 +64,12 @@ npm install
 
 > 修改 `.env.local` 后请重启服务使其生效。
 
-### 4. 启动服务
+### 4. 启动本地服务
+
+- **macOS 一键启动**：`bash scripts/start-mac.sh`（支持 `--dev` 开发模式、`--lan` 局域网访问、`-p 3000` 指定端口）
+- **Windows 一键启动**：双击 `scripts\start-win.bat`（支持 `--dev`、`--lan`、`-p 3000`）
+
+或手动执行 npm 命令：
 
 ```bash
 # 开发模式（访问 http://localhost:3000）
@@ -98,10 +102,11 @@ cuoti_notebook/
 ├── INSTALL.md             # 安装与部署说明（含 macOS / Windows 区分指南）
 ├── PRODUCT_MANUAL.md      # 产品使用说明书（功能介绍与操作指南）
 ├── package.json
-├── scripts/               # 一键安装脚本
+├── scripts/               # 一键安装与启动脚本
 │   ├── install-mac.sh     # macOS 安装脚本
-│   ├── install-win.ps1    # Windows PowerShell 安装脚本
-│   └── install-win.bat    # Windows 双击/CMD 启动包装脚本
+│   ├── install-win.bat    # Windows 安装脚本（双击或命令行运行）
+│   ├── start-mac.sh       # macOS 本地服务启动脚本
+│   └── start-win.bat      # Windows 本地服务启动脚本（双击或命令行运行）
 ├── data/                  # 本地运行数据目录（自动生成）
 │   ├── cuoti.db           # SQLite 数据库
 │   └── uploads/           # 按用户 ID 隔离存储的错题图片
