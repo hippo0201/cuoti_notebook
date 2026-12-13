@@ -66,7 +66,7 @@ npm install
 
 ### 4. 启动本地服务
 
-- **macOS 一键启动**：`bash scripts/start-mac.sh`（支持 `--dev` 开发模式、`--lan` 局域网访问、`-p 3000` 指定端口）
+- **macOS 一键启停**：`bash scripts/start-mac.sh start|stop|restart|status`（支持 `--dev` 开发模式、`--lan` 局域网访问、`-p 3000` 指定端口、`--fg` 前台运行）
 - **Windows 一键启动**：双击 `scripts\start-win.bat`（支持 `--dev`、`--lan`、`-p 3000`）
 
 或手动执行 npm 命令：

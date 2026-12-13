@@ -57,17 +57,19 @@ bash scripts/install-mac.sh
    npm install
    cp .env.example .env.local
    ```
-3. **启动服务**
-   - **一键启动脚本**（若尚未构建会自动先执行 `npm run build`）：
+3. **启动与管理服务**
+   - **一键启停脚本**（默认后台运行，若尚未构建会自动先执行 `npm run build`）：
      ```bash
-     # 生产模式启动（默认 http://localhost:3000）
-     bash scripts/start-mac.sh
+     # 后台启动（默认生产模式 http://localhost:3000，等价于不带 start 参数）
+     bash scripts/start-mac.sh start
 
-     # 开发模式启动
-     bash scripts/start-mac.sh --dev
+     # 停止 / 重启 / 查看运行状态
+     bash scripts/start-mac.sh stop
+     bash scripts/start-mac.sh restart
+     bash scripts/start-mac.sh status
 
-     # 局域网访问（绑定 0.0.0.0 并打印本机局域网地址）或指定端口
-     bash scripts/start-mac.sh --lan -p 3000
+     # 开发模式启动、局域网访问或指定端口（加 --fg 可改为前台运行）
+     bash scripts/start-mac.sh start --dev --lan -p 3000
      ```
    - **手动命令启动**：
      ```bash

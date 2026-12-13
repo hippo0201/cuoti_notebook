@@ -10,6 +10,11 @@ set "PORT=3000"
 
 :parse_args
 if "%~1"=="" goto after_args
+if /i "%~1"=="dev" (
+  set "MODE=dev"
+  shift
+  goto parse_args
+)
 if /i "%~1"=="--dev" (
   set "MODE=dev"
   shift
@@ -46,15 +51,15 @@ goto parse_args
 echo 用法: scripts\start-win.bat [选项]
 echo.
 echo 选项:
-echo   --prod          以生产模式启动（默认）
-echo   --dev           以开发模式启动（支持热更新）
+echo   --prod          以生产模式启动（默认，非 debug 模式）
+echo   dev, --dev      开启 debug / 开发模式（支持热更新）
 echo   --lan           绑定 0.0.0.0，允许同一局域网下的手机/平板访问
 echo   -p, --port PORT 指定服务端口（默认 3000）
 echo   -h, --help      显示本帮助信息
 exit /b 0
 
 :show_help_err
-echo 用法: scripts\start-win.bat [--prod^|--dev] [--lan] [-p PORT]
+echo 用法: scripts\start-win.bat [--prod^|dev^|--dev] [--lan] [-p PORT]
 pause
 exit /b 1
 
@@ -119,10 +124,17 @@ if not exist "node_modules" (
   exit /b 1
 )
 
-if "!LAN_MODE!"=="1" (
-  set "HOST=0.0.0.0"
-) else (
-  set "HOST=127.0.0.1"
+set "HOST=0.0.0.0"
+
+set "LAN_IP="
+for /f "tokens=2 delims=:" %%a in ('ipconfig 2^>nul ^| findstr /i "IPv4"') do (
+  set "CANDIDATE=%%a"
+  set "CANDIDATE=!CANDIDATE: =!"
+  if defined CANDIDATE (
+    if not "!CANDIDATE:~0,4!"=="127." if not "!CANDIDATE:~0,8!"=="169.254." (
+      if not defined LAN_IP set "LAN_IP=!CANDIDATE!"
+    )
+  )
 )
 
 if "!MODE!"=="dev" (
@@ -137,10 +149,10 @@ echo ==========================================
 echo   错题收集器 (cuoti-notebook) 启动中...
 echo ==========================================
 echo 运行模式: !MODE_LABEL!
-echo 本地地址: http://localhost:!PORT!
-
-if "!LAN_MODE!"=="1" (
-  echo 局域网监听: 0.0.0.0:!PORT!（可在新窗口运行 ipconfig 查看本机 IPv4 地址）
+if defined LAN_IP (
+  echo 访问地址: http://!LAN_IP!:!PORT!
+) else (
+  echo 监听地址: 0.0.0.0:!PORT!（可用 ipconfig 查看本机 IPv4 地址）
 )
 
 if "!MODE!"=="prod" if not exist ".next\BUILD_ID" (
@@ -157,6 +169,11 @@ if "!MODE!"=="prod" if not exist ".next\BUILD_ID" (
 echo.
 echo 按 Ctrl+C 可停止本地服务。
 echo.
+
+if "!MODE!"=="prod" (
+  set "DEBUG="
+  set "NODE_ENV=production"
+)
 
 call npx next !NEXT_CMD! -H !HOST! -p !PORT!
 set "EXIT_CODE=%ERRORLEVEL%"
