@@ -68,7 +68,7 @@ export function AuthForm({ mode }: AuthFormProps) {
           <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
             <BookOpenCheck className="h-6 w-6" />
           </div>
-          <h1 className="text-2xl font-bold text-slate-900">错题收集器</h1>
+          <h1 className="text-2xl font-bold text-slate-900">错题号 · 错题收集器</h1>
           <p className="mt-1 text-sm text-slate-500">
             {isRegister
               ? "创建个人账号，自动初始化默认学科"
@@ -177,6 +177,14 @@ export function AuthForm({ mode }: AuthFormProps) {
               </Link>
             </>
           )}
+          <div className="mt-3">
+            <Link
+              href="/"
+              className="text-xs font-medium text-slate-400 hover:text-slate-600"
+            >
+              ← 返回何侑沅的发射中心
+            </Link>
+          </div>
         </div>
       </div>
     </div>

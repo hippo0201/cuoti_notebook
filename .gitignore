@@ -23,3 +23,9 @@ data/
 
 # Submission deliverables
 submission/
+
+# Local standalone bundles, archived assets & oversized offline HTML (>100MB GitHub limit)
+public/xiaobox/
+public/papercut/
+launch_center/
+orb_pet/

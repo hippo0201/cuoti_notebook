@@ -2,8 +2,11 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "错题收集器",
-  description: "拍错题、智能切题、选/加/减错题、学科归档与复盘看题",
+  title: "何侑沅的发射中心",
+  description: "何侑沅的 App 作品基地：每造好一个 App，就发射一颗卫星。",
+  icons: {
+    icon: "/launch-center/favicon.svg",
+  },
 };
 
 export default function RootLayout({

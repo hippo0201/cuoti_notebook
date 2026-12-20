@@ -4,11 +4,11 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import {
-  BookOpenCheck,
   Camera,
   FolderKanban,
   Library,
   LogOut,
+  Rocket,
   User,
 } from "lucide-react";
 
@@ -49,13 +49,13 @@ export function AppShell({ username, children }: AppShellProps) {
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
           <div className="flex items-center gap-6">
             <Link
-              href="/mistakes"
+              href="/"
               className="flex items-center gap-2 font-bold text-slate-900"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white">
-                <BookOpenCheck className="h-4 w-4" />
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FF7F11] text-white">
+                <Rocket className="h-4 w-4" />
               </span>
-              <span>错题收集器</span>
+              <span>发射中心</span>
             </Link>
 
             <nav className="hidden items-center gap-1 md:flex">
