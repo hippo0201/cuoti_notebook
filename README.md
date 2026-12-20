@@ -5,6 +5,8 @@
 > - 安装与部署配置请查看：[安装与部署说明（INSTALL.md）](./INSTALL.md)
 > - 错题收集器操作指南请查看：[产品使用说明书（PRODUCT_MANUAL.md）](./PRODUCT_MANUAL.md)
 
+![何侑沅的发射中心首页预览](./docs/screenshots/launch-center-home.png)
+
 ---
 
 ## 核心特性
@@ -118,6 +120,9 @@ cuoti_notebook/
 ├── .env.example                 # 环境变量配置模板
 ├── INSTALL.md                   # 安装与部署说明（macOS / Windows）
 ├── PRODUCT_MANUAL.md            # 错题收集器产品使用说明书
+├── docs/                        # 预览截图等文档资源
+│   └── screenshots/
+│       └── launch-center-home.png
 ├── package.json
 ├── public/
 │   └── launch-center/           # 发射中心静态资源（零位图）
