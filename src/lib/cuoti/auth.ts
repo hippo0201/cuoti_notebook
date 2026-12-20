@@ -2,8 +2,8 @@ import crypto from "node:crypto";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import type { NextResponse } from "next/server";
-import { getDb, runInTransaction } from "@/lib/db";
-import { initDefaultSubjectsForUser } from "@/lib/subjects";
+import { getDb, runInTransaction } from "@/lib/cuoti/db";
+import { initDefaultSubjectsForUser } from "@/lib/cuoti/subjects";
 
 export const SESSION_COOKIE_NAME = "cuoti_session";
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;

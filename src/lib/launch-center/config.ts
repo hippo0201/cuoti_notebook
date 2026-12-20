@@ -24,11 +24,6 @@ export interface LaunchApp {
   payload?: PayloadFeature[];
 }
 
-export interface IdeaItem {
-  name: string;
-  tagline?: string;
-}
-
 export interface AboutContent {
   heading: string;
   paragraphs: string[];
@@ -40,7 +35,6 @@ export interface LaunchCenterConfig {
   intro: string;
   about: AboutContent;
   apps: LaunchApp[];
-  ideas: IdeaItem[];
 }
 
 export const STAGE_TEXT: Record<AppStage, string> = {
@@ -56,7 +50,6 @@ export const STAGE_TEXT: Record<AppStage, string> = {
  * 想加一个新 App？在 apps 里复制一段，改掉内容就行。
  *
  * stage（阶段）决定它出现在岛上的哪里：
- *   "idea"     想法板上的一张便签
  *   "building" 工坊里，正在造
  *   "pad"      发射台上，快做好了
  *   "orbit"    已经发布，一直在天上转
@@ -117,9 +110,6 @@ export const LAUNCH_CENTER: LaunchCenterConfig = {
       ],
     },
   ],
-
-  // 还没开始做的点子，会出现在想法板上
-  ideas: [],
 };
 
 export function padNo(n: number): string {

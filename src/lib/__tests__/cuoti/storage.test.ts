@@ -7,7 +7,7 @@ import {
   readUserMistakeImage,
   resolveSafeUserImagePath,
   saveUserMistakeImage,
-} from "@/lib/storage";
+} from "@/lib/cuoti/storage";
 
 describe("src/lib/storage.ts", () => {
   let tempDir: string;

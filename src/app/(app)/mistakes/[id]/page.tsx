@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { requirePageUser } from "@/lib/auth";
-import { getMistakeDetailForUser } from "@/lib/mistakes";
-import { listSubjectsForUser } from "@/lib/subjects";
-import { MistakeDetailViewer } from "@/components/MistakeDetailViewer";
+import { requirePageUser } from "@/lib/cuoti/auth";
+import { getMistakeDetailForUser } from "@/lib/cuoti/mistakes";
+import { listSubjectsForUser } from "@/lib/cuoti/subjects";
+import { MistakeDetailViewer } from "@/components/cuoti/MistakeDetailViewer";
 
 export const dynamic = "force-dynamic";
 

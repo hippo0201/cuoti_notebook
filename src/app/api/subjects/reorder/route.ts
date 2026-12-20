@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { requireApiUser } from "@/lib/auth";
-import { SubjectError, reorderSubjectsForUser } from "@/lib/subjects";
+import { requireApiUser } from "@/lib/cuoti/auth";
+import { SubjectError, reorderSubjectsForUser } from "@/lib/cuoti/subjects";
 
 export async function PUT(request: NextRequest) {
   const user = await requireApiUser();

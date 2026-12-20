@@ -1,6 +1,6 @@
-import { requirePageUser } from "@/lib/auth";
-import { listSubjectsForUser } from "@/lib/subjects";
-import { SubjectManager } from "@/components/SubjectManager";
+import { requirePageUser } from "@/lib/cuoti/auth";
+import { listSubjectsForUser } from "@/lib/cuoti/subjects";
+import { SubjectManager } from "@/components/cuoti/SubjectManager";
 
 export const dynamic = "force-dynamic";
 

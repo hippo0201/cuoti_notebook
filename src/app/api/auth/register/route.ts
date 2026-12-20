@@ -5,7 +5,7 @@ import {
   isHttpsRequest,
   registerUser,
   setSessionCookie,
-} from "@/lib/auth";
+} from "@/lib/cuoti/auth";
 
 export async function POST(request: NextRequest) {
   try {

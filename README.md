@@ -1,31 +1,44 @@
-# 错题收集器（cuoti-notebook）
+# 何侑沅的发射中心 · 错题收集器（cuoti-notebook）
 
-一款支持本地部署、数据完全私有的个人错题本与智能组卷 Web 应用。支持拍照/传图智能切题、AI 去手写还原、自由框选微调、按学科归档检索、高清复盘看题以及多规格组卷打印与 PDF 导出。
+一个以 **「像素小岛 + 卫星发射基地」** 为入口的个人作品主页与应用平台：首页无需登录、零外部位图，全部由 **纯字符矩阵 + 调色板** 在 HTML5 Canvas 实时绘制；每完成一个 App 就发射一颗卫星上天，现已在轨运行 **#001 错题号（错题收集器）** 与 **#002 小盒子号（小盒子 AI 学习工作台）**。
 
 > - 安装与部署配置请查看：[安装与部署说明（INSTALL.md）](./INSTALL.md)
-> - 功能与操作指南请查看：[产品使用说明书（PRODUCT_MANUAL.md）](./PRODUCT_MANUAL.md)
+> - 错题收集器操作指南请查看：[产品使用说明书（PRODUCT_MANUAL.md）](./PRODUCT_MANUAL.md)
 
 ---
 
-## 核心功能
+## 核心特性
 
-- **拍照与智能切题**：上传试卷照片（支持 JPG、PNG、WebP、GIF、BMP、AVIF、HEIC，最大 15MB），优先调用阿里云试卷切题识别题目区域，未配置时自动无缝回退至内置本地切题算法。
-- **AI 去手写还原**：可选接入百度智能云文档去手写接口，一键擦除手写答案与批改痕迹，并支持「对比原图 / 查看去手写」随时切换。
-- **自由框选与批量入库**：支持拖拽画框（加错题）、快速插框、移动与四角缩放、一键选/减错题，补充题干关键词与备注后批量保存至指定学科。
-- **学科管理与错题检索**：注册自动初始化 6 个默认学科（含默认保护的「未分类」），支持自定义新增、重命名、排序与安全删除（下属错题自动迁入「未分类」），支持按学科筛选、关键词搜索与时间排序。
-- **高清复盘看题**：错题详情页支持 100% / 150% / 200% 缩放、全屏灯箱看原图、「上一题 / 下一题」连续翻阅以及编辑题干与错因分析。
-- **多规格组卷打印 / 导出 PDF**：支持从错题本批量选题或详情页单题打印，适配 `A4 试卷`、`B5 错题本`、`热敏机 80mm`、`热敏机 58mm`，支持单/双栏排版、自定义题目间距与标题。
-- **零外部数据库依赖**：基于 Node.js 原生内置 `node:sqlite` 与本地磁盘目录保存数据，多账号严格隔离，开箱即用。
+### 1. 「何侑沅的发射中心」纯像素首页（`/`）
+- **100% 字符矩阵 + 色板像素美术**：岛屿建筑、人物、在轨卫星、桌宠、顶部图标与 Favicon 全部由代码中的字符矩阵和调色板渲染（`image-rendering: pixelated`），不依赖任何 AI 生图或外部位图。
+- **自然昼夜与开普勒轨道物理**：按本地时间自动切换白天/黑夜（也可手动切换）；卫星按开普勒近快远慢规律、3D 景深缩放与微倾角自然绕行，悬停平缓减速，窄屏手机全程不裁切。
+- **小岛互动建筑**：
+  - **我的小屋**：第一人称自我介绍弹窗；
+  - **工坊**：查看正在开发或待发射的新作品；
+  - **发射记录板**：集中展示全部卫星缩略图、发射日期与在轨天数，点击直达对应任务档案；
+  - **发射塔**：点击点火发射一颗临时试验卫星入轨绕行。
+- **原创像素小河马桌宠**：支持小岛草地自主巡逻、点击欢呼冒泡、拖拽移动并记忆位置、发射火箭联动欢呼、夜晚或闲置打盹 `Zz`，以及顶部像素图标一键隐藏/唤出。
+- **纯像素图标 HUD**：右上角采用紧凑像素图标（登录名徽章、在轨卫星数角标、桌宠开关、昼夜切换），悬停或键盘聚焦显示像素文字提示，完整适配桌面端与手机竖屏。
+
+### 2. 在轨卫星 #001 错题号（`/mistakes`）
+- **拍照与智能切题**：上传试卷照片（最大 15MB），优先调用阿里云试卷切题识别题目区域，未配置时自动无缝回退至内置本地切题算法。
+- **AI 去手写还原**：可选接入百度智能云文档去手写接口，一键擦除手写答案与批改痕迹，并支持「对比原图 / 查看去手写」切换。
+- **自由框选与批量入库**：支持拖拽画框、快速插框、移动与四角缩放、补充题干关键词与备注后批量保存到指定学科。
+- **学科管理、高清复盘与多规格组卷**：6 个默认学科 + 自定义排序与安全删除、100%/150%/200% 缩放与灯箱看原图、支持 `A4 试卷`、`B5 错题本`、`热敏机 80mm / 58mm` 排版打印与 PDF 导出。
+- **零外部数据库依赖**：基于 Node.js 原生 `node:sqlite`（WAL 模式）与本地磁盘目录保存，多账号严格隔离。
+
+### 3. 在轨卫星 #002 小盒子号（`/xiaobox/index.html`）
+- 森林探险风单文件离线学习工作台（可选挂载到 `public/xiaobox/index.html`，因单文件超过 GitHub 100MB 限制已加入 `.gitignore`，本地或服务器按需放置即可离线运行）。
 
 ---
 
 ## 技术栈
 
-- **前端框架**：Next.js 15、React 19、Tailwind CSS 4、Lucide Icons
-- **开发语言**：TypeScript
-- **数据存储**：Node.js 原生 `node:sqlite`（WAL 模式）+ 本地文件系统
+- **框架与语言**：Next.js 15（App Router）、React 19、TypeScript、Tailwind CSS 4
+- **像素渲染**：HTML5 Canvas 2D + 字符矩阵/调色板引擎 + Fusion Pixel 字体
+- **数据存储**：Node.js 原生 `node:sqlite` + 本地文件系统
 - **OCR 集成（可选）**：阿里云试卷切题识别（`@alicloud/ocr-api20210707`）、百度智能云文档去手写
-- **测试工具**：Vitest
+- **自动化测试**：Vitest
 
 ---
 
@@ -41,7 +54,7 @@
 ### 2. 一键安装（推荐）
 
 - **macOS**：`bash scripts/install-mac.sh`
-- **Windows**：双击 `scripts\install-win.bat`（或在命令行运行 `scripts\install-win.bat`）
+- **Windows**：双击 `scripts\install-win.bat`（或在命令行运行）
 
 ### 3. 手动安装与配置
 
@@ -62,22 +75,17 @@ npm install
 | `CUOTI_DB_PATH` | 可选 | `./data/cuoti.db` | 自定义本地 SQLite 数据库文件路径 |
 | `CUOTI_UPLOAD_DIR` | 可选 | `./data/uploads` | 自定义裁剪图片本地存储根目录 |
 
-> 修改 `.env.local` 后请重启服务使其生效。
-
 ### 4. 启动本地服务
 
-- **macOS 一键启停**：`bash scripts/start-mac.sh start|stop|restart|status`（支持 `--dev` 开发模式、`--lan` 局域网访问、`-p 3000` 指定端口、`--fg` 前台运行）
+- **macOS 一键启停**：`bash scripts/start-mac.sh start|stop|restart|status`（支持 `--dev` 调试模式、`--lan` 局域网展示 IP、`-p 3000` 指定端口、`--fg` 前台运行）
 - **Windows 一键启动**：双击 `scripts\start-win.bat`（支持 `--dev`、`--lan`、`-p 3000`）
 
 或手动执行 npm 命令：
 
 ```bash
-# 开发模式（访问 http://localhost:3000）
-npm run dev
-
-# 或生产构建并启动
-npm run build
-npm run start
+npm run dev      # 开发模式
+npm run build    # 生产构建
+npm run start    # 启动生产服务
 ```
 
 ---
@@ -94,27 +102,51 @@ npm run start
 
 ---
 
+## 如何发射一颗新卫星
+
+1. 在 `src/lib/launch-center/sprites/satellites.ts` 的 `SAT_SPRITES` 中添加新卫星的字符矩阵（可用 `palettes.ts` 的 `SAT_PALETTE` 自由配色）；
+2. 在 `src/lib/launch-center/config.ts` 的 `LAUNCH_CENTER.apps` 数组中追加一条配置并指定 `stage: "orbit"`；
+3. 运行 `npm test` 自动校验字符矩阵维度、色板键名与全屏/手机轨道安全边界。
+
+---
+
 ## 目录结构
 
 ```text
 cuoti_notebook/
-├── .env.example           # 环境变量配置模板
-├── INSTALL.md             # 安装与部署说明（含 macOS / Windows 区分指南）
-├── PRODUCT_MANUAL.md      # 产品使用说明书（功能介绍与操作指南）
+├── .env.example                 # 环境变量配置模板
+├── INSTALL.md                   # 安装与部署说明（macOS / Windows）
+├── PRODUCT_MANUAL.md            # 错题收集器产品使用说明书
 ├── package.json
-├── scripts/               # 一键安装与启动脚本
-│   ├── install-mac.sh     # macOS 安装脚本
-│   ├── install-win.bat    # Windows 安装脚本（双击或命令行运行）
-│   ├── start-mac.sh       # macOS 本地服务启动脚本
-│   └── start-win.bat      # Windows 本地服务启动脚本（双击或命令行运行）
-├── data/                  # 本地运行数据目录（自动生成）
-│   ├── cuoti.db           # SQLite 数据库
-│   └── uploads/           # 按用户 ID 隔离存储的错题图片
+├── public/
+│   └── launch-center/           # 发射中心静态资源（零位图）
+│       ├── favicon.svg          # 字符矩阵导出的像素图标
+│       └── fonts/               # Fusion Pixel 中文像素字体
+├── scripts/                     # 一键安装与启停脚本
+│   ├── install-mac.sh
+│   ├── install-win.bat
+│   ├── start-mac.sh
+│   └── start-win.bat
+├── data/                        # 本地运行数据目录（自动生成，已忽略）
+│   ├── cuoti.db                 # SQLite 数据库
+│   └── uploads/                 # 按用户 ID 隔离存储的错题图片
 └── src/
-    ├── app/               # Next.js App Router 页面与 API 路由
-    │   ├── (auth)/        # 登录（/login）与注册（/register）
-    │   ├── (app)/         # 错题本（/mistakes）、拍错题（/capture）、管学科（/subjects）、组卷（/paper）
-    │   └── api/           # auth、mistakes、subjects、ocr、images 接口
-    ├── components/        # 页面交互组件（切题工作台、错题看板、详情复盘、组卷器等）
-    └── lib/               # 数据库、认证、本地存储、本地/云端切题与测试
+    ├── app/                     # Next.js App Router 路由与 API
+    │   ├── page.tsx             # 首页：何侑沅的发射中心（/）
+    │   ├── layout.tsx           # 根布局与像素 Favicon
+    │   ├── (auth)/              # 登录（/login）与注册（/register）
+    │   ├── (app)/               # 错题本（/mistakes）、拍错题（/capture）、管学科（/subjects）、组卷（/paper）
+    │   └── api/                 # auth、mistakes、subjects、ocr、images 接口
+    ├── components/              # 按业务域划分的 UI 组件包
+    │   ├── launch-center/       # 发射中心像素 UI 包（首页、弹窗、像素桌宠、Canvas 精灵渲染器、index.ts）
+    │   └── cuoti/               # 错题本 UI 包（外壳、登录表单、切题工作台、看板、复盘详情、组卷器、学科管理、index.ts）
+    └── lib/                     # 按领域划分的核心逻辑与引擎包
+        ├── launch-center/       # 发射中心领域包（index.ts）
+        │   ├── config.ts        # 作品清单与在轨日期工具
+        │   ├── engine.ts        # HTML5 Canvas 场景与开普勒轨道物理引擎
+        │   ├── pet-behavior.ts  # 桌宠边界、坐标持久化、巡逻路径与台词纯逻辑
+        │   └── sprites/         # 纯字符矩阵 + 调色板像素美术包（palettes / island / satellites / pet / icons / renderer）
+        ├── cuoti/               # 错题本核心服务包（db / auth / mistakes / subjects / storage / index.ts）
+        ├── ocr/                 # 切题与去手写算法包（aliyun-ocr / baidu-ocr / local-segment / crop-utils / index.ts）
+        └── __tests__/           # 与领域一一对应的 Vitest 单元测试包（launch-center / cuoti / ocr）
 ```

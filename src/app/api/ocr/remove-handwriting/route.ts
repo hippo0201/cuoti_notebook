@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { requireApiUser } from "@/lib/auth";
-import { BaiduOcrError, removeHandwritingWithBaidu } from "@/lib/baidu-ocr";
+import { requireApiUser } from "@/lib/cuoti/auth";
+import { BaiduOcrError, removeHandwritingWithBaidu } from "@/lib/ocr/baidu-ocr";
 
 export async function POST(request: NextRequest) {
   const user = await requireApiUser();

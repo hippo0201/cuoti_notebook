@@ -1,5 +1,5 @@
-import { requirePageUser } from "@/lib/auth";
-import { AppShell } from "@/components/AppShell";
+import { requirePageUser } from "@/lib/cuoti/auth";
+import { AppShell } from "@/components/cuoti/AppShell";
 
 export const dynamic = "force-dynamic";
 

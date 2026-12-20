@@ -4,7 +4,7 @@ import {
   clearSessionCookie,
   deleteSessionByToken,
   isHttpsRequest,
-} from "@/lib/auth";
+} from "@/lib/cuoti/auth";
 
 export async function POST(request: NextRequest) {
   const token = request.cookies.get(SESSION_COOKIE_NAME)?.value;

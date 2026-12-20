@@ -2,8 +2,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { registerUser } from "@/lib/auth";
-import { resetDbForTest } from "@/lib/db";
+import { registerUser } from "@/lib/cuoti/auth";
+import { resetDbForTest } from "@/lib/cuoti/db";
 import {
   MistakeError,
   createMistakeBatchForUser,
@@ -12,8 +12,8 @@ import {
   listMistakesForUser,
   loadOwnedMistakeImageBuffer,
   updateMistakeForUser,
-} from "@/lib/mistakes";
-import { listSubjectsForUser } from "@/lib/subjects";
+} from "@/lib/cuoti/mistakes";
+import { listSubjectsForUser } from "@/lib/cuoti/subjects";
 
 describe("src/lib/mistakes.ts", () => {
   let tempDir: string;

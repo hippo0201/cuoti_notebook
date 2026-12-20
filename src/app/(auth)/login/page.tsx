@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
-import { getCurrentUser } from "@/lib/auth";
-import { AuthForm } from "@/components/AuthForm";
+import { getCurrentUser } from "@/lib/cuoti/auth";
+import { AuthForm } from "@/components/cuoti/AuthForm";
 
 export const dynamic = "force-dynamic";
 

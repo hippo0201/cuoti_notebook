@@ -1,6 +1,6 @@
-import ExamPaperBuilder from "@/components/ExamPaperBuilder";
-import { requirePageUser } from "@/lib/auth";
-import { listMistakesForUser, type MistakeDTO } from "@/lib/mistakes";
+import ExamPaperBuilder from "@/components/cuoti/ExamPaperBuilder";
+import { requirePageUser } from "@/lib/cuoti/auth";
+import { listMistakesForUser, type MistakeDTO } from "@/lib/cuoti/mistakes";
 
 interface PaperPageProps {
   searchParams: Promise<{ ids?: string; title?: string }>;

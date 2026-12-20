@@ -5,7 +5,7 @@ import {
   normalizedBoxToPixelRect,
   validateImageFileMeta,
   whitenPaperBackground,
-} from "@/lib/crop-utils";
+} from "@/lib/ocr/crop-utils";
 
 describe("src/lib/crop-utils.ts", () => {
   it("validates image mime types, filename fallback, and max file size", () => {

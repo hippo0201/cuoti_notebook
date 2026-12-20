@@ -1,7 +1,7 @@
-import { requirePageUser } from "@/lib/auth";
-import { listMistakesForUser } from "@/lib/mistakes";
-import { listSubjectsForUser } from "@/lib/subjects";
-import { MistakesDashboard } from "@/components/MistakesDashboard";
+import { requirePageUser } from "@/lib/cuoti/auth";
+import { listMistakesForUser } from "@/lib/cuoti/mistakes";
+import { listSubjectsForUser } from "@/lib/cuoti/subjects";
+import { MistakesDashboard } from "@/components/cuoti/MistakesDashboard";
 
 export const dynamic = "force-dynamic";
 

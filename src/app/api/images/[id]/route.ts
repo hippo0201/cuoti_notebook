@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { requireApiUser } from "@/lib/auth";
-import { MistakeError, loadOwnedMistakeImageBuffer } from "@/lib/mistakes";
+import { requireApiUser } from "@/lib/cuoti/auth";
+import { MistakeError, loadOwnedMistakeImageBuffer } from "@/lib/cuoti/mistakes";
 
 export async function GET(
   _request: NextRequest,

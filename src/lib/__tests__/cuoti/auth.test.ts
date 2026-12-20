@@ -12,9 +12,9 @@ import {
   hashPassword,
   registerUser,
   verifyPassword,
-} from "@/lib/auth";
-import { resetDbForTest } from "@/lib/db";
-import { DEFAULT_SUBJECT_NAMES, listSubjectsForUser } from "@/lib/subjects";
+} from "@/lib/cuoti/auth";
+import { resetDbForTest } from "@/lib/cuoti/db";
+import { DEFAULT_SUBJECT_NAMES, listSubjectsForUser } from "@/lib/cuoti/subjects";
 import { POST as registerHandler } from "@/app/api/auth/register/route";
 import { POST as loginHandler } from "@/app/api/auth/login/route";
 import { POST as logoutHandler } from "@/app/api/auth/logout/route";

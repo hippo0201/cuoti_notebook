@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
-import { getDb, runInTransaction } from "@/lib/db";
+import { getDb, runInTransaction } from "@/lib/cuoti/db";
 
 export const DEFAULT_SUBJECT_NAMES = [
   "未分类",

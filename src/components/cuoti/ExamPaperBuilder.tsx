@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowDown, ArrowLeft, ArrowUp, FileText, Printer, Trash2 } from "lucide-react";
-import type { MistakeDTO } from "@/lib/mistakes";
+import type { MistakeDTO } from "@/lib/cuoti/mistakes";
 
 type PaperSize = "a4" | "b5" | "80mm" | "58mm";
 

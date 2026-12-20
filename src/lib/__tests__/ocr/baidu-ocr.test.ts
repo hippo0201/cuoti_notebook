@@ -3,7 +3,7 @@ import {
   BaiduOcrError,
   removeHandwritingWithBaidu,
   resetBaiduTokenCacheForTest,
-} from "@/lib/baidu-ocr";
+} from "@/lib/ocr/baidu-ocr";
 
 describe("src/lib/baidu-ocr.ts", () => {
   beforeEach(() => {

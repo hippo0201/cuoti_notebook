@@ -32,7 +32,7 @@ import {
   petPositionToRatio,
   pickNextWanderTarget,
   ratioToPetPosition,
-} from "@/components/launch-center/PixelPet";
+} from "@/lib/launch-center/pet-behavior";
 
 function assertValidCharacterMatrix(
   name: string,

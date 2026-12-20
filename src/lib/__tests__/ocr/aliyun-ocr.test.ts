@@ -4,7 +4,7 @@ import {
   parseAliyunPaperCutData,
   segmentPaperWithAliyun,
   type AliyunOcrClientLike,
-} from "@/lib/aliyun-ocr";
+} from "@/lib/ocr/aliyun-ocr";
 
 describe("aliyun-ocr", () => {
   it("maps Chinese subject names to Aliyun OCR subject codes", () => {

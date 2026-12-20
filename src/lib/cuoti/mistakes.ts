@@ -1,10 +1,10 @@
 import crypto from "node:crypto";
-import { getDb, runInTransaction } from "@/lib/db";
+import { getDb, runInTransaction } from "@/lib/cuoti/db";
 import {
   deleteUserMistakeImage,
   readUserMistakeImage,
   saveUserMistakeImage,
-} from "@/lib/storage";
+} from "@/lib/cuoti/storage";
 
 export interface MistakeDTO {
   id: string;

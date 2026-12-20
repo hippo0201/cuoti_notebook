@@ -26,9 +26,9 @@ import {
   cropBoxToThumbDataUrl,
   loadNormalizedImageToCanvas,
   validateImageFileMeta,
-} from "@/lib/crop-utils";
-import { detectQuestionBoxesLocally } from "@/lib/local-segment";
-import type { SubjectDTO } from "@/lib/subjects";
+} from "@/lib/ocr/crop-utils";
+import { detectQuestionBoxesLocally } from "@/lib/ocr/local-segment";
+import type { SubjectDTO } from "@/lib/cuoti/subjects";
 
 interface WorkbenchBox {
   id: string;

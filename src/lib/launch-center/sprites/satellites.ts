@@ -1,0 +1,61 @@
+/**
+ * Pure character-grid + palette pixel satellites.
+ * #001 错题号: mint spiral notebook body, twin red-checked test paper wings, top antenna, orange flame.
+ * #002 小盒子号: forest-green wooden workbench body, top radar dish, twin metallic wrench wings, orange flame.
+ */
+export const SAT_SPRITES = {
+  cuoti: [
+    ".................kk.................",
+    "................kOOk................",
+    ".................kk.................",
+    "...............kkllkk...............",
+    "..............kllwwllk..............",
+    "...............kkddkk...............",
+    "............kkkkkkkkkkkk............",
+    ".kkkkkkkkk..kllnnnnnnnnk..kkkkkkkkk.",
+    "kWWWWWWWWWk.kklmmmmmmmmk.kWWWWWWWWWk",
+    "kWqqqqqWWxk.kllmmWWWWmmk.kWqqqqqWWxk",
+    "kWWWWWWWxWk.kklmmWmmWmmk.kWWWWWWWxWk",
+    "kWqqWWWxWWkdkllmmWWWWmmkdkWqqWWWxWWk",
+    "kWWWxWxWWWkDkklmmmmmmmmkDkWWWxWxWWWk",
+    "kWqqWxWWWWkdkllmmMMMMmmkdkWqqWxWWWWk",
+    "kWWWWWWWWWk.kklmmmmmmmmk.kWWWWWWWWWk",
+    "kWqqqqqqWWk.kllmmMMMMmmk.kWqqqqqqWWk",
+    "kWWWWWWWWWk.kklMMMMMMMMk.kWWWWWWWWWk",
+    ".kkkkkkkkk..kkkkkkkkkkkk..kkkkkkkkk.",
+    "..............kkddddkk..............",
+    "...............kDDDDk...............",
+    "...............koOOok...............",
+    "................koOk................",
+    ".................oo.................",
+    ".................O..................",
+  ],
+  xiaobox: [
+    "......................kk..............",
+    ".....................kOOk.............",
+    "...............kkk..kdkk..............",
+    "..............kwwwkkdk................",
+    "..............kwwllkk.................",
+    "...............klllddk................",
+    "................kkddkk................",
+    ".................kDDk.................",
+    "..kkkkk.....kkkkkkkkkkkkkk.....kkkkk..",
+    ".kwwwwkk...kssssssssssssssk...kkwwwwk.",
+    "kwwk..kwk..kSSSSSSSSSSSSSSk..kwk..kwwk",
+    "kkk...kwwkkkttttttttttttttkkkwwk...kkk",
+    "......kwwllkeeeeeeeeeeeeeekllwwk......",
+    "kkk...kwwddkfkkkkkffkkkkkfkddwwk...kkk",
+    "kwwk..kdk..kfkffOOfkffOOfk..kdk..kwwk.",
+    ".kwwwwkk...kfkfffffkfffffk...kkwwwwk..",
+    "..kkkkk....kfkkkkkffkkkkkfk...kkkkk...",
+    "...........kFFFFFFFFFFFFFFk...........",
+    "...........kkkkkkkkkkkkkkkk...........",
+    "...............kkddddkk...............",
+    "................kDDDDk................",
+    "................koOOok................",
+    ".................koOk.................",
+    "..................oo..................",
+  ],
+} as const;
+
+export type SatSpriteId = keyof typeof SAT_SPRITES;

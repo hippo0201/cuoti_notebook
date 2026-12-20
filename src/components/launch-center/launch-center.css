@@ -34,19 +34,14 @@
 
 .lc-page .lc-pixel,
 .lc-page .lc-title,
-.lc-page .lc-chip,
 .lc-page .lc-px-btn,
 .lc-page .lc-banner,
-.lc-page .lc-scroll-hint,
-.lc-page .lc-log-title,
 .lc-page .lc-dialog-title,
 .lc-page .lc-hotspot-tip,
 .lc-page .lc-hud-tip,
 .lc-page .lc-icon-badge,
 .lc-page .lc-sat-label,
-.lc-page .lc-log-no,
-.lc-page .lc-log-status,
-.lc-page .lc-log-date,
+.lc-page .lc-board-no,
 .lc-page .lc-tag,
 .lc-page .lc-pet-bubble {
   font-family: var(--lc-pixel);
@@ -329,26 +324,6 @@
 .lc-banner.lc-show {
   opacity: 1;
   transform: translate(-50%, 0);
-}
-
-.lc-scroll-hint {
-  position: absolute;
-  left: 50%;
-  bottom: 14px;
-  transform: translateX(-50%);
-  font-size: 12px;
-  color: var(--lc-star);
-  text-decoration: none;
-  padding: 6px 10px;
-  background: rgba(20, 18, 31, 0.55);
-  z-index: 3;
-  animation: lc-bob 1.6s steps(2) infinite;
-}
-
-@keyframes lc-bob {
-  50% {
-    transform: translate(-50%, 4px);
-  }
 }
 
 /* 岛上的可点区域 */
@@ -659,113 +634,6 @@
     opacity: 1;
     margin-bottom: 0;
   }
-}
-
-/* ---------- 发射记录 ---------- */
-
-.lc-log {
-  padding: 56px clamp(16px, 4vw, 48px) 72px;
-}
-
-.lc-log-inner {
-  max-width: 880px;
-  margin: 0 auto;
-}
-
-.lc-log-title {
-  margin: 0 0 24px;
-  font-size: 36px;
-  line-height: 1.2;
-  font-weight: normal;
-  text-shadow: 4px 4px 0 var(--lc-ink);
-}
-
-.lc-log-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 16px;
-}
-
-.lc-log-row {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 64px 104px 1fr auto;
-  align-items: center;
-  gap: 16px;
-  padding: 14px 18px;
-  text-align: left;
-  font: inherit;
-  color: var(--lc-ink);
-  background: var(--lc-paper);
-  border: 3px solid var(--lc-ink);
-  box-shadow: 6px 6px 0 var(--lc-ink);
-  cursor: pointer;
-  transition: transform 0.08s, box-shadow 0.08s;
-}
-
-button.lc-log-row:hover,
-button.lc-log-row:focus-visible {
-  transform: translate(-2px, -2px);
-  box-shadow: 8px 8px 0 var(--lc-ink);
-  background: #fffef5;
-}
-
-button.lc-log-row:hover .lc-log-no,
-button.lc-log-row:focus-visible .lc-log-no {
-  color: #087853;
-}
-
-button.lc-log-row:active {
-  transform: translate(3px, 3px);
-  box-shadow: 2px 2px 0 var(--lc-ink);
-}
-
-.lc-log-row.lc-future {
-  cursor: default;
-  background: transparent;
-  color: var(--lc-star);
-  border-style: dashed;
-  border-color: rgba(234, 242, 255, 0.55);
-  box-shadow: none;
-}
-
-.lc-log-no {
-  font-size: 24px;
-  line-height: 1;
-}
-
-.lc-log-date {
-  font-size: 12px;
-  line-height: 1.4;
-  opacity: 0.75;
-}
-
-.lc-log-name {
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.lc-log-name small {
-  display: block;
-  font-size: 14px;
-  font-weight: 400;
-  opacity: 0.7;
-}
-
-.lc-log-status {
-  font-size: 12px;
-  line-height: 1.4;
-  text-align: right;
-  white-space: nowrap;
-}
-
-.lc-log-status b {
-  display: block;
-  font-weight: normal;
-  color: var(--lc-red);
 }
 
 .lc-footer {
@@ -1134,9 +1002,6 @@ button.lc-board-item:focus-visible {
     justify-content: flex-start;
     gap: 8px;
   }
-  .lc-chip {
-    padding: 8px 10px;
-  }
   .lc-px-btn.lc-user-btn {
     height: 38px;
     padding: 0 10px 0 6px;
@@ -1169,23 +1034,6 @@ button.lc-board-item:focus-visible {
   .lc-banner {
     font-size: 12px;
     top: 30%;
-  }
-  .lc-log-title {
-    font-size: 24px;
-  }
-  .lc-log-row {
-    grid-template-columns: 1fr auto;
-    gap: 6px 12px;
-  }
-  .lc-log-date {
-    order: 3;
-  }
-  .lc-log-name {
-    grid-column: 1 / -1;
-    order: 2;
-  }
-  .lc-log-status {
-    order: 4;
   }
   .lc-mission-head {
     grid-template-columns: 1fr;
@@ -1225,7 +1073,6 @@ button.lc-board-item:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lc-scroll-hint,
   .lc-pet-btn,
   .lc-pet-bubble {
     animation: none;

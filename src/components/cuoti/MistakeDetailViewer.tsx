@@ -17,8 +17,8 @@ import {
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
-import type { MistakeDTO } from "@/lib/mistakes";
-import type { SubjectDTO } from "@/lib/subjects";
+import type { MistakeDTO } from "@/lib/cuoti/mistakes";
+import type { SubjectDTO } from "@/lib/cuoti/subjects";
 
 interface MistakeDetailViewerProps {
   initialMistake: MistakeDTO;

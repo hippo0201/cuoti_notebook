@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { segmentImagePixels } from "@/lib/local-segment";
+import { segmentImagePixels } from "@/lib/ocr/local-segment";
 
 function createCanvasBuffer(width: number, height: number): Uint8ClampedArray {
   const buf = new Uint8ClampedArray(width * height * 4);

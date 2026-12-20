@@ -2,8 +2,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { registerUser } from "@/lib/auth";
-import { getDb, resetDbForTest } from "@/lib/db";
+import { registerUser } from "@/lib/cuoti/auth";
+import { getDb, resetDbForTest } from "@/lib/cuoti/db";
 import {
   SubjectError,
   createSubjectForUser,
@@ -11,7 +11,7 @@ import {
   listSubjectsForUser,
   renameSubjectForUser,
   reorderSubjectsForUser,
-} from "@/lib/subjects";
+} from "@/lib/cuoti/subjects";
 
 describe("src/lib/subjects.ts", () => {
   let tempDir: string;

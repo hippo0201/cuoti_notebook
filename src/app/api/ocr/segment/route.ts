@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import { requireApiUser } from "@/lib/auth";
-import { segmentPaperWithAliyun } from "@/lib/aliyun-ocr";
-import { MAX_IMAGE_BYTES } from "@/lib/crop-utils";
+import { requireApiUser } from "@/lib/cuoti/auth";
+import { segmentPaperWithAliyun } from "@/lib/ocr/aliyun-ocr";
+import { MAX_IMAGE_BYTES } from "@/lib/ocr/crop-utils";
 
 export async function POST(request: NextRequest) {
   const user = await requireApiUser();

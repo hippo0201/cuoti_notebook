@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { requireApiUser } from "@/lib/auth";
+import { requireApiUser } from "@/lib/cuoti/auth";
 import {
   MistakeError,
   deleteMistakeForUser,
   updateMistakeForUser,
-} from "@/lib/mistakes";
+} from "@/lib/cuoti/mistakes";
 
 export async function PATCH(
   request: NextRequest,

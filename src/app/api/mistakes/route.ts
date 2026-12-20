@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { requireApiUser } from "@/lib/auth";
-import { listMistakesForUser } from "@/lib/mistakes";
+import { requireApiUser } from "@/lib/cuoti/auth";
+import { listMistakesForUser } from "@/lib/cuoti/mistakes";
 
 export async function GET(request: NextRequest) {
   const user = await requireApiUser();

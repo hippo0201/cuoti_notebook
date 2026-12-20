@@ -1,4 +1,4 @@
-import type { NormalizedBox } from "@/lib/crop-utils";
+import type { NormalizedBox } from "@/lib/ocr/crop-utils";
 
 interface InkBand {
   y0: number;

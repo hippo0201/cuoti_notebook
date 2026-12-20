@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { requireApiUser } from "@/lib/auth";
+import { requireApiUser } from "@/lib/cuoti/auth";
 import {
   SubjectError,
   deleteSubjectForUser,
   renameSubjectForUser,
-} from "@/lib/subjects";
+} from "@/lib/cuoti/subjects";
 
 export async function PATCH(
   request: NextRequest,

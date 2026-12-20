@@ -11,7 +11,7 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import type { SubjectDTO } from "@/lib/subjects";
+import type { SubjectDTO } from "@/lib/cuoti/subjects";
 
 interface SubjectManagerProps {
   initialSubjects: SubjectDTO[];
