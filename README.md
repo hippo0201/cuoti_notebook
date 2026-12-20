@@ -28,7 +28,8 @@
 - **零外部数据库依赖**：基于 Node.js 原生 `node:sqlite`（WAL 模式）与本地磁盘目录保存，多账号严格隔离。
 
 ### 3. 在轨卫星 #002 小盒子号（`/xiaobox/index.html`）
-- 森林探险风单文件离线学习工作台（可选挂载到 `public/xiaobox/index.html`，因单文件超过 GitHub 100MB 限制已加入 `.gitignore`，本地或服务器按需放置即可离线运行）。
+- 森林探险风单文件离线学习工作台（像素桌宠 Logo + 同步课堂 / 课文听读 / 错题本 / 双语互动故事乐园）。
+- 因单文件体积超过 GitHub 100MB 限制已加入 `.gitignore`，请从 GitHub Release（`0.2.0`）附件下载 `xiaobox-ai-0.2.0.zip`，解压其中的 `index.html` 放入 `public/xiaobox/index.html` 即可挂载到发射中心，也可直接双击离线打开。
 
 ---
 
